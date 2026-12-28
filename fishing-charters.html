@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking System for Fishing Charters | GrizzOPS</title>
+<link rel="canonical" href="https://grizzops.com/fishing-charters">
+<meta name="description" content="A booking system for fishing charters: missed calls, deposits, trip dates, pre-trip instructions, and repeat clients, set up for you and handed over running.">
+<meta property="og:title" content="Booking System for Fishing Charters | GrizzOPS">
+<meta property="og:description" content="A booking system for fishing charters: missed calls, deposits, trip dates, pre-trip instructions, and repeat clients, set up for you and handed over running.">
+<meta property="og:image" content="https://grizzops.com/headshot.png">
+<meta property="og:url" content="https://grizzops.com/fishing-charters">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230b0b0f'/><text x='50%25' y='52%25' dominant-baseline='central' text-anchor='middle' font-family='Arial Black,Arial' font-weight='900' font-size='22' fill='%23f5c542'>G</text></svg>">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --gold: #D4A017;
+    --gold-light: #e8b820;
+    --blue: #00BFFF;
+    --blue-dark: #0088cc;
+    --white: #D4A017;
+    --grey: #888;
+    --dark-card: #111111;
+    --border: rgba(212,160,23,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  /* --header-h is set by adjustForHeader(); keeps section headings clear of the fixed bar */
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h, 116px) - 40px); }
+
+  body {
+    background: var(--black);
+    color: var(--gold);
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── SITE HEADER (utility bar + nav wrapper) ── */
+  #site-header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 101;
+  }
+
+  /* ── UTILITY BAR ── */
+  .util-bar {
+    background: #111111;
+    border-bottom: 1px solid rgba(212,160,23,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    padding: 7px 24px;
+    flex-wrap: wrap;
+  }
+  .util-bar a {
+    color: #D4A017;
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-size: 2rem; /* twice the 1rem menu links */
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    white-space: nowrap;
+  }
+  .util-bar a svg { width: 1em; height: 1em; }
+  .util-bar a:hover { color: #fff; }
+
+  /* ── NAV ── */
+  nav {
+    position: relative;
+    top: auto; left: auto; right: auto;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-weight: 900;
+    font-size: 1.5rem;
+    letter-spacing: 0.05em;
+  }
+  .nav-logo span:first-child { color: var(--gold); }
+  .nav-logo span:last-child { color: var(--blue); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 10px 24px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold-light); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 140px 48px 80px;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image: url('horses.jpg');
+    background-size: cover;
+    background-position: center 60%;
+    background-repeat: no-repeat;
+  }
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(10,10,10,0.65);
+    z-index: 0;
+  }
+
+  .hero-tag {
+    position: relative;
+    z-index: 2;
+    color: var(--blue);
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 24px;
+  }
+
+  .hero-headline {
+    position: relative;
+    z-index: 2;
+    color: var(--white);
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-weight: 900;
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    line-height: 1.0;
+    letter-spacing: -0.01em;
+    max-width: 800px;
+    margin-bottom: 28px;
+  }
+
+  .hero-headline .accent-gold { color: var(--gold); }
+  .hero-headline .accent-blue { color: var(--blue); }
+
+  .hero-sub {
+    position: relative;
+    z-index: 2;
+    color: #bbb;
+    font-size: 1.15rem;
+    color: #bbb;
+    max-width: 520px;
+    margin-bottom: 48px;
+    line-height: 1.7;
+  }
+
+  .hero-actions {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 16px 36px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .btn-secondary {
+    color: var(--blue);
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    border-bottom: 1px solid var(--blue);
+    padding-bottom: 2px;
+    transition: color 0.2s;
+  }
+  .btn-secondary:hover { color: #fff; border-color: #fff; }
+
+  .hero-divider {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  /* ── DEMO VIDEO ── */
+  #demo {
+    padding: 80px 48px 0;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .demo-frame {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .demo-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+
+  /* ── PROBLEM ── */
+  #problem {
+    padding: 100px 48px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .problem-lines {
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    line-height: 1.3;
+    color: var(--gold);
+  }
+
+  .problem-lines .strike {
+    color: var(--grey);
+    text-decoration: line-through;
+    text-decoration-color: rgba(212,160,23,0.5);
+  }
+
+  .problem-close {
+    margin-top: 32px;
+    font-size: 1.1rem;
+    color: #aaa;
+    max-width: 600px;
+    border-left: 3px solid var(--gold);
+    padding-left: 20px;
+  }
+
+  /* ── WHO I AM ── */
+  #about {
+    padding: 100px 48px;
+    background: var(--dark-card);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .about-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .about-photo {
+    width: 260px;
+    height: 320px;
+    background: #1a1a1a;
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--grey);
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-align: center;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .photo-icon {
+    font-size: 2.5rem;
+    opacity: 0.3;
+  }
+
+  .about-name {
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-weight: 900;
+    font-size: 2.8rem;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+    margin-bottom: 4px;
+  }
+
+  .about-title {
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 24px;
+  }
+
+  .about-copy {
+    font-size: 1.05rem;
+    color: #ccc;
+    line-height: 1.75;
+  }
+
+  .about-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 32px;
+  }
+
+  .stat-num {
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-weight: 900;
+    font-size: 2.2rem;
+    color: var(--gold);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--grey);
+  }
+
+  /* ── TIERS ── */
+  #tiers {
+    padding: 100px 48px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .tiers-header {
+    margin-bottom: 60px;
+  }
+
+  .tiers-headline {
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-weight: 900;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.1;
+  }
+
+  .tiers-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    border: 1px solid var(--border);
+  }
+
+  @media (max-width: 1200px) {
+    .tiers-grid { grid-template-columns: repeat(2, 1fr); }
+    .tier-arrow { display: none; }
+  }
+
+  .tier-card {
+    background: var(--dark-card);
+    padding: 40px 32px;
+    position: relative;
+    border-right: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+  .tier-card:last-child { border-right: none; }
+  .tier-card:hover { background: #161616; }
+
+  .tier-badge {
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    margin-bottom: 20px;
+    display: inline-block;
+  }
+
+  .tier-card:nth-child(1) .tier-badge { background: rgba(0,191,255,0.15); color: var(--blue); }
+  .tier-card:nth-child(2) .tier-badge { background: rgba(0,191,255,0.15); color: var(--blue); }
+  .tier-card:nth-child(3) .tier-badge { background: rgba(212,160,23,0.08); color: var(--gold); border: 1px solid var(--border); }
+  .tier-card:nth-child(4) .tier-badge { background: rgba(212,160,23,0.15); color: var(--gold); }
+
+  .tier-name {
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-weight: 900;
+    font-size: 1.8rem;
+    letter-spacing: 0.03em;
+    margin-bottom: 12px;
+  }
+
+  .tier-card:nth-child(1) .tier-name { color: var(--blue); }
+  .tier-card:nth-child(2) .tier-name { color: var(--blue); }
+  .tier-card:nth-child(3) .tier-name { color: var(--white); }
+  .tier-card:nth-child(4) .tier-name { color: var(--gold); }
+
+  .tier-tagline {
+    font-size: 0.9rem;
+    color: var(--grey);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    margin-bottom: 20px;
+  }
+
+  .tier-desc {
+    font-size: 0.95rem;
+    color: #bbb;
+    line-height: 1.65;
+    margin-bottom: 28px;
+  }
+
+  .tier-for {
+    font-size: 0.8rem;
+    color: var(--grey);
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  .tier-price {
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-weight: 900;
+    font-size: 1.5rem;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+  }
+
+  .tier-card:nth-child(1) .tier-price { color: var(--blue); }
+  .tier-card:nth-child(2) .tier-price { color: var(--blue); }
+  .tier-card:nth-child(3) .tier-price { color: var(--white); }
+  .tier-card:nth-child(4) .tier-price { color: var(--gold); }
+
+  .tier-arrow {
+    position: absolute;
+    top: 50%;
+    right: -18px;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    background: var(--black);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-size: 1rem;
+    z-index: 2;
+  }
+
+  .tier-card:last-child .tier-arrow { display: none; }
+
+  .tier-price-desc {
+    font-size: 0.85rem;
+    color: #aaa;
+    line-height: 1.55;
+    margin-top: 10px;
+  }
+
+  .tier-btn {
+    display: block;
+    margin-top: 20px;
+    padding: 12px 20px;
+    text-align: center;
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    background: var(--gold);
+    color: var(--black);
+    transition: background 0.2s;
+  }
+  .tier-btn:hover { background: var(--gold-light); }
+
+  /* ── SOCIAL PROOF ── */
+  #proof {
+    padding: 100px 48px;
+    background: var(--dark-card);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .proof-inner { max-width: 700px; margin: 0 auto; }
+
+  .proof-quote {
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    line-height: 1.35;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .proof-quote .hl { color: var(--gold); }
+
+  .proof-attr {
+    font-size: 0.85rem;
+    color: var(--grey);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .read-more-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 4px;
+    background: none;
+    border: none;
+    color: var(--blue);
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.05em;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .read-more-btn:hover { color: #fff; }
+  .read-more-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+  /* ── TESTIMONIAL ROTATOR CONTROLS ── */
+  .tr-wrap { position: relative; }
+  #testimonial-rotator.tr-ready { transition: height 0.5s ease; }
+  .tr-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin-top: 24px;
+  }
+  .tr-dots { display: flex; align-items: center; justify-content: center; }
+  .tr-dot {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+  }
+  .tr-dot::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #666;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .tr-dot:hover::before { background: var(--blue); }
+  .tr-dot[aria-current="true"]::before { background: var(--gold); transform: scale(1.3); }
+  .tr-arrow {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--black);
+    border: 1px solid var(--border);
+    color: var(--gold);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .tr-arrow:hover { color: var(--blue); border-color: var(--blue); }
+  .tr-dot:focus-visible, .tr-arrow:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  /* Wide screens: arrows sit either side of the quote, vertically centred on it (68px = controls row) */
+  @media (min-width: 1000px) {
+    .tr-arrow { position: absolute; top: calc((100% - 68px) / 2 - 22px); }
+    .tr-prev { left: -76px; }
+    .tr-next { right: -76px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #testimonial-rotator.tr-ready { transition: none; }
+  }
+
+  .proof-placeholder {
+    display: inline-block;
+    margin-top: 40px;
+    font-size: 0.8rem;
+    color: #888;
+    border: 1px dashed #333;
+    padding: 10px 20px;
+    font-style: italic;
+  }
+
+  /* ── FINAL CTA ── */
+  #cta {
+    padding: 120px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 50% 60% at 50% 50%, rgba(212,160,23,0.07) 0%, transparent 70%);
+  }
+
+  .cta-headline {
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-weight: 900;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    line-height: 1.1;
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .cta-sub {
+    font-size: 1rem;
+    color: var(--grey);
+    margin-bottom: 40px;
+    position: relative;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 32px 48px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .footer-logo {
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-weight: 900;
+    font-size: 1.2rem;
+  }
+  .footer-logo span:first-child { color: var(--gold); }
+  .footer-logo span:last-child { color: var(--blue); }
+
+  .footer-copy {
+    font-size: 0.8rem;
+    color: #888;
+  }
+
+  .footer-email {
+    font-size: 0.85rem;
+    color: var(--blue);
+    text-decoration: none;
+  }
+  .footer-email:hover { color: var(--white); }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .fade-up {
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav {
+      padding: 12px 16px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .util-bar { gap: 12px; padding: 6px 16px; }
+    #hero { padding-left: 24px; padding-right: 24px; padding-bottom: 60px; }
+    #problem, #about, #tiers, #proof, #cta, #contact, #demo { padding-left: 24px; padding-right: 24px; }
+    .about-inner { grid-template-columns: 1fr; }
+    .about-photo { width: 100%; height: 200px; }
+    .tiers-grid { grid-template-columns: 1fr; }
+    .tier-arrow { display: none !important; }
+    footer { padding: 24px; flex-direction: column; align-items: flex-start; }
+    .about-stats { gap: 24px; }
+    #proof { display: block !important; }
+    #contact { padding-top: 60px; padding-bottom: 60px; }
+    #contact form > div[style*="grid-template-columns:1fr 1fr"] {
+      grid-template-columns: 1fr !important;
+    }
+  }
+
+  /* ── MENU LINKS (same block in index.html and privacy-policy.html) ── */
+  .main-nav { position: relative; gap: 24px; }
+  .main-nav .nav-logo { text-decoration: none; white-space: nowrap; }
+  .nav-menu { display: flex; gap: 28px; list-style: none; }
+  .nav-menu a {
+    display: block;
+    padding: 8px 0;
+    color: #D4A017;
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .nav-menu a:hover { color: #fff; text-decoration: none; }
+  .nav-actions { display: flex; align-items: center; gap: 8px; }
+  .nav-actions .nav-cta { white-space: nowrap; }
+  .nav-toggle {
+    display: none;
+    width: 44px; height: 44px;
+    padding: 0 10px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+  }
+  .nav-toggle span { display: block; height: 2px; background: #D4A017; transition: transform 0.2s, opacity 0.2s; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .main-nav a:focus-visible, .nav-toggle:focus-visible { outline: 2px solid #00BFFF; outline-offset: 3px; }
+  @media (max-width: 960px) {
+    /* Keep the contact strip on one line: scale with screen width (sized for plain Arial, which
+       phones use because they lack Arial Narrow: ~26.2px of strip per px of font + 56px of gaps/padding) */
+    .util-bar a { font-size: min(1.3rem, calc((100vw - 64px) / 27)); }
+    .main-nav { flex-wrap: nowrap; gap: 8px; padding: 10px 12px 10px 16px; }
+    .nav-toggle { display: flex; }
+    .nav-menu {
+      display: none;
+      position: absolute;
+      top: 100%; left: 0; right: 0;
+      z-index: 100;
+      background: #0a0a0a;
+      border-bottom: 1px solid rgba(212,160,23,0.4);
+      max-height: calc(100vh - 110px);
+      overflow-y: auto;
+    }
+    .nav-menu.open { display: block; }
+    .nav-menu li { border-top: 1px solid rgba(212,160,23,0.15); }
+    .nav-menu a { padding: 13px 16px; font-size: 1.1rem; }
+    .nav-actions .nav-cta { padding: 9px 14px; font-size: 0.8rem; letter-spacing: 0.06em; }
+  }
+  @media (max-width: 360px) {
+    .main-nav .nav-logo { font-size: 1.25rem; }
+    .nav-actions .nav-cta { padding: 9px 10px; font-size: 0.75rem; }
+  }
+</style>
+<style>
+  /* ── HUNTING / FISHING PAGES ── */
+  #hero { min-height: 0; padding-bottom: 72px; }
+  #hero .hero-headline { font-size: clamp(2.4rem, 5vw, 4.2rem); }
+  #hero .hero-sub { max-width: 620px; margin-bottom: 36px; }
+  .pg { max-width: 1000px; margin: 0 auto; padding: 72px 48px; border-top: 1px solid var(--border); }
+  .pg h2 { font-family: 'Arial Narrow', Arial, sans-serif; font-weight: 900; font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.15; margin-bottom: 32px; }
+  .pg p { color: #bbb; max-width: 720px; line-height: 1.7; }
+  .pg p + p { margin-top: 16px; }
+  .pg a:not(.btn-primary) { color: var(--blue); }
+  .pg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 48px; }
+  .pg-grid h3, .pg-q h3 { font-family: 'Arial Narrow', Arial, sans-serif; font-weight: 700; font-size: 1.25rem; color: var(--gold); margin-bottom: 8px; }
+  .pg-note { margin-top: 36px; }
+  .pg ol { color: #bbb; padding-left: 22px; line-height: 1.7; margin: 20px 0; }
+  .pg ol li { padding-left: 6px; margin-bottom: 8px; }
+  .pg blockquote { border-left: 2px solid var(--gold); padding-left: 24px; margin-bottom: 40px; }
+  .pg blockquote p { font-style: italic; }
+  .pg blockquote footer { display: block; border: none; padding: 0; margin-top: 12px; font-size: 0.9rem; color: var(--gold); }
+  .pg-q { margin-bottom: 28px; }
+  .pg-end { text-align: center; }
+  .pg-end p { margin: 0 auto 28px; }
+  @media (max-width: 768px) {
+    #hero { padding-bottom: 48px; }
+    .pg { padding: 56px 24px; }
+    .pg-grid { grid-template-columns: 1fr; gap: 28px; }
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-74L8MG3PK4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-74L8MG3PK4');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Booking System for Fishing Charters",
+  "serviceType": "Booking System for Fishing Charters",
+  "description": "A booking system for fishing charters: missed calls, deposits, trip dates, pre-trip instructions, and repeat clients, set up for you and handed over running.",
+  "url": "https://grizzops.com/fishing-charters",
+  "areaServed": "United States",
+  "provider": {
+    "@type": "ProfessionalService",
+    "name": "GrizzOPS",
+    "url": "https://grizzops.com/"
+  }
+}
+</script>
+</head>
+<body>
+
+<header id="site-header">
+<!-- UTILITY BAR -->
+<nav class="util-bar" aria-label="Contact information">
+  <a href="#" data-tel="KzE1MjA3NTMxNzQx" data-tel-text="KDUyMCkgNzUzLTE3NDE=" aria-label="Call GrizzOPS">
+    <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.37 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 6.29 6.29l1.62-1.62a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    <span class="contact-text"></span>
+  </a>
+  <a href="#" data-email="Z3JpenpAZ3JpenpvcHMuY29t" aria-label="Email GrizzOPS">
+    <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+    <span class="contact-text"></span>
+  </a>
+  <a href="https://www.facebook.com/profile.php?id=61570996226927" target="_blank" rel="noopener" aria-label="GrizzOPS on Facebook (opens in new tab)" style="color:#1877F2;">
+    <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.874v2.25h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>
+    Facebook
+  </a>
+</nav>
+
+<!-- NAV -->
+<nav class="main-nav" aria-label="Main navigation">
+  <a href="/" class="nav-logo" aria-label="GrizzOPS home"><span>GRIZZ</span><span>OPS</span></a>
+  <ul class="nav-menu" id="nav-menu">
+    <li><a href="/#demo">Demo</a></li>
+    <li><a href="/#about">About</a></li>
+    <li><a href="/#tiers">Pricing</a></li>
+    <li><a href="/#proof">Reviews</a></li>
+    <li><a href="/#faq">FAQ</a></li>
+    <li><a href="/#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="https://api.leadconnectorhq.com/widget/booking/ovMgFv2AlGutTzkI7hsU" target="_blank" rel="noopener" class="nav-cta">Book a Call</a>
+    <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+</header>
+<main id="main-content">
+
+<section id="hero">
+  <div class="hero-tag">For charter captains &amp; fishing guides</div>
+  <h1 class="hero-headline">A booking system for fishing charters.</h1>
+  <p class="hero-sub">You can't run the boat and answer the phone. I set up the office side of your charter so inquiries, deposits, and follow-ups get handled while you're on the water.</p>
+  <div class="hero-actions">
+    <a href="https://api.leadconnectorhq.com/widget/booking/ovMgFv2AlGutTzkI7hsU" target="_blank" rel="noopener" class="btn-primary">Book a Free Call</a>
+    <a href="/#tiers" class="btn-secondary">See pricing →</a>
+  </div>
+</section>
+
+<section class="pg">
+  <h2>What it costs you to be on the water.</h2>
+  <div class="pg-grid">
+    <div>
+      <h3>The phone rings mid-trip</h3>
+      <p>You've got clients on fish. The caller gets voicemail and books whoever picks up first.</p>
+    </div>
+    <div>
+      <h3>Two parties, one boat</h3>
+      <p>One booking is in your texts, the other is on paper. You find out when both of them are standing on the dock.</p>
+    </div>
+    <div>
+      <h3>No deposit, no show</h3>
+      <p>A party that hasn't paid anything can walk away from the date. You're left with an empty boat.</p>
+    </div>
+    <div>
+      <h3>One trip and gone</h3>
+      <p>They had a great day and would have come back next year. Nobody asked them to.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pg">
+  <h2>What I can set up for your charter.</h2>
+  <div class="pg-grid">
+    <div>
+      <h3>Missed calls and inquiries</h3>
+      <p>Callers can get a text back when you can't pick up, and voicemails can come to you as text you can read between trips. Website inquiries get a reply right away.</p>
+    </div>
+    <div>
+      <h3>One calendar</h3>
+      <p>Every trip in one place, so the same day doesn't get sold twice.</p>
+    </div>
+    <div>
+      <h3>Deposits up front</h3>
+      <p>Card, bank transfer, or check. The system tracks who has paid and reminds the ones who haven't.</p>
+    </div>
+    <div>
+      <h3>Pre-trip instructions</h3>
+      <p>Where to meet, what time, and what to bring, sent before the trip so you aren't answering it one text at a time.</p>
+    </div>
+    <div>
+      <h3>Waivers and contracts</h3>
+      <p>Sent and signed online before anybody steps on the boat.</p>
+    </div>
+    <div>
+      <h3>Repeat clients</h3>
+      <p>A thank-you after the trip and a nudge when it's time to book the next one.</p>
+    </div>
+  </div>
+  <p class="pg-note">Every build is custom. You pick what fits and I leave out what doesn't. Texting features need a carrier registration, billed separately.</p>
+</section>
+
+<section class="pg">
+  <h2>See it work in 76 seconds.</h2>
+  <div class="demo-frame">
+    <iframe src="https://www.youtube-nocookie.com/embed/xmSlckHF52Y?rel=0" title="GrizzOPS demo: booking systems for outfitters and charters" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  </div>
+</section>
+
+<section class="pg">
+  <h2>What you still do.</h2>
+  <p>I won't tell you it runs with no hands on it. Three things stay with you, because a person should do them:</p>
+  <ol>
+    <li>Talk to the client, then send the deposit link with one tap.</li>
+    <li>Check the contract before it goes out.</li>
+    <li>Mark the trip done when it's over.</li>
+  </ol>
+  <p>I show you exactly where and how. If something breaks, you call me.</p>
+</section>
+
+<section class="pg">
+  <h2>Who's building it.</h2>
+  <p>I'm K.J. Krueger. I spent 20 years as a professional hunting guide and outfitter in Wyoming and Alaska.</p>
+  <p>Booked dates, deposits, clients who go quiet, a phone you can't get to: that part of the job is the same on a boat as it is in a hunting camp. I got tired of watching good operators lose money to problems I already knew how to fix.</p>
+  <p>You deal with real people here, not a call center.</p>
+</section>
+
+<section class="pg">
+  <h2>Straight answers.</h2>
+  <div class="pg-q">
+    <h3>I'm a one-boat operation. Is this too much?</h3>
+    <p>No. Every build is custom, so you only get the parts a one-boat outfit will use.</p>
+  </div>
+  <div class="pg-q">
+    <h3>Do I have to learn new software?</h3>
+    <p>Not the whole thing. You do the three steps above and I show you how.</p>
+  </div>
+  <div class="pg-q">
+    <h3>How long does it take to set up?</h3>
+    <p>Most operations are running within 3 weeks of kickoff, depending on how quickly I get your info.</p>
+  </div>
+  <div class="pg-q">
+    <h3>What does it cost?</h3>
+    <p>The prices are on the <a href="/#tiers">main page</a>. You don't have to get on a call to see them.</p>
+  </div>
+</section>
+
+<section class="pg pg-end">
+  <h2>Tell me what you're losing while you're on the water.</h2>
+  <p>Give me 30 minutes and I'll tell you straight whether I can fix it. No pitch. No pressure.</p>
+  <a href="https://api.leadconnectorhq.com/widget/booking/ovMgFv2AlGutTzkI7hsU" target="_blank" rel="noopener" class="btn-primary">Book a Free Call</a>
+  <p style="margin-top:28px;">Run hunts too? See <a href="/hunting-outfitters">booking systems for hunting outfitters</a>.</p>
+</section>
+
+</main>
+
+<footer style="padding:40px 48px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:24px;">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+    <div class="footer-logo"><span>GRIZZ</span><span>OPS</span></div>
+    <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+      <a href="#" data-tel="KzE1MjA3NTMxNzQx" data-tel-text="KDUyMCkgNzUzLTE3NDE=" style="color:#00BFFF;font-family:'Arial Narrow',Arial,sans-serif;font-size:0.95rem;text-decoration:none;letter-spacing:0.03em;min-height:44px;display:inline-flex;align-items:center;"></a>
+      <a href="#" data-email="Z3JpenpAZ3JpenpvcHMuY29t" style="color:#00BFFF;font-family:'Arial Narrow',Arial,sans-serif;font-size:0.9rem;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;"></a>
+      <a href="https://www.facebook.com/profile.php?id=61570996226927" target="_blank" aria-label="Facebook" style="display:inline-flex;align-items:center;color:#1877F2;text-decoration:none;min-height:44px;padding:4px;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.874v2.25h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>
+      </a>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--border);padding-top:20px;">
+    <div class="footer-copy">© 2026 GrizzOPS. All rights reserved.</div>
+    <div style="display:flex;gap:20px;flex-wrap:wrap;">
+      <a href="/hunting-outfitters" style="color:var(--grey);font-size:0.8rem;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;">Hunting Outfitters</a>
+      <a href="/fishing-charters" style="color:var(--grey);font-size:0.8rem;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;">Fishing Charters</a>
+      <a href="/privacy-policy.html" style="color:var(--grey);font-size:0.8rem;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── HEADER HEIGHT ADJUSTMENT ──
+  function adjustForHeader() {
+    const header = document.getElementById('site-header');
+    const hero = document.getElementById('hero');
+    if (!header || !hero) return;
+    const h = header.offsetHeight;
+    hero.style.paddingTop = (h + 40) + 'px';
+    document.documentElement.style.setProperty('--header-h', h + 'px');
+  }
+  adjustForHeader();
+  // Re-measure whenever the header changes size (contact text is filled in after load, the strip can wrap)
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(adjustForHeader).observe(document.getElementById('site-header'));
+  } else {
+    window.addEventListener('resize', adjustForHeader);
+  }
+
+  // ── SCROLL ANIMATIONS ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'none';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));</script>
+<script>
+(function(){
+  function fill(){
+    document.querySelectorAll('[data-tel]').forEach(function(el){
+      var num = atob(el.getAttribute('data-tel'));
+      el.setAttribute('href', 'tel:' + num);
+      var label = el.getAttribute('data-tel-text');
+      var text = label ? atob(label) : num;
+      var span = el.querySelector('.contact-text');
+      if (span) { span.textContent = text; } else { el.textContent = text; }
+    });
+    document.querySelectorAll('[data-email]').forEach(function(el){
+      var addr = atob(el.getAttribute('data-email'));
+      el.setAttribute('href', 'mailto:' + addr);
+      var span = el.querySelector('.contact-text');
+      if (span) { span.textContent = addr; } else if (!el.querySelector('svg')) { el.textContent = addr; }
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', fill);
+  } else {
+    fill();
+  }
+})();
+</script>
+<script>
+// ── PHONE MENU: open/close ──
+(function(){
+  var btn = document.querySelector('.nav-toggle');
+  var menu = document.getElementById('nav-menu');
+  if (!btn || !menu) return;
+  function set(open){
+    menu.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  btn.addEventListener('click', function(){ set(!menu.classList.contains('open')); });
+  menu.addEventListener('click', function(e){ if (e.target.closest('a')) set(false); });
+  document.addEventListener('click', function(e){ if (!e.target.closest('.main-nav')) set(false); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && menu.classList.contains('open')) { set(false); btn.focus(); }
+  });
+})();
+</script>
+</body>
+</html>

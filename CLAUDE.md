@@ -141,6 +141,8 @@ All four cards are live on the site. Prices and descriptions below are pulled di
 | File | URL |
 |---|---|
 | index.html | https://grizzops.com/ |
+| hunting-outfitters.html | https://grizzops.com/hunting-outfitters |
+| fishing-charters.html | https://grizzops.com/fishing-charters |
 | thank-you.html | https://grizzops.com/thank-you |
 | privacy-policy.html | https://grizzops.com/privacy-policy |
 | 404.html | https://grizzops.com/404 |
@@ -237,6 +239,14 @@ All four cards are live on the site. Prices and descriptions below are pulled di
 - CLAUDE.md created and maintained as source of truth
 
 ## CHANGE LOG
+
+### 2026-12-28 — Added hunting-outfitters.html and fishing-charters.html
+- One search-focused page per audience. Same header, footer, styles and scripts as index.html
+  (copied in, so a header/footer/style change on index.html must be repeated on both).
+- No prices on either page; both link to `/#tiers` so prices live in one place.
+- Fishing page has no client reviews on purpose: there is no charter client yet. Do not put hunting
+  reviews there as if they were from captains. Add the first captain's review when it exists.
+- Linked from the pricing intro and footer on index.html, and added to sitemap.xml.
 
 ### 2026-12-28 — Search (SEO) pass on the main page
 - Title, share titles, hero tag line and section headings now use the words outfitters search for
