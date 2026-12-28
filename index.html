@@ -775,7 +775,9 @@
   .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
   .main-nav a:focus-visible, .nav-toggle:focus-visible { outline: 2px solid #00BFFF; outline-offset: 3px; }
   @media (max-width: 960px) {
-    .util-bar a { font-size: 1.3rem; } /* 2× on desktop; smaller here so the contact strip stays short */
+    /* Keep the contact strip on one line: scale with screen width (sized for plain Arial, which
+       phones use because they lack Arial Narrow: ~26.2px of strip per px of font + 56px of gaps/padding) */
+    .util-bar a { font-size: min(1.3rem, calc((100vw - 64px) / 27)); }
     .main-nav { flex-wrap: nowrap; gap: 8px; padding: 10px 12px 10px 16px; }
     .nav-toggle { display: flex; }
     .nav-menu {
