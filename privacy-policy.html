@@ -131,8 +131,10 @@
   }
   .nav-cta:hover { background: #e8b820; text-decoration: none; }
   /* ── MENU LINKS (same block in index.html and privacy-policy.html) ── */
-  .main-nav { position: relative; gap: 24px; }
-  .main-nav .nav-logo { text-decoration: none; white-space: nowrap; }
+  .main-nav { position: relative; gap: 24px; padding-top: 10px; padding-bottom: 10px; }
+  .main-nav .nav-logo { display: flex; align-items: center; gap: 12px; font-size: 2.9rem; line-height: 1; letter-spacing: 0.02em; text-decoration: none; white-space: nowrap; }
+  .main-nav .nav-logo strong { font-weight: 900; }
+  .main-nav .nav-logo img { display: block; height: 68px; width: auto; }
   .nav-menu { display: flex; gap: 28px; list-style: none; }
   .nav-menu a {
     display: block;
@@ -163,8 +165,10 @@
   .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
   .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
   .main-nav a:focus-visible, .nav-toggle:focus-visible { outline: 2px solid #00BFFF; outline-offset: 3px; }
-  @media (max-width: 960px) {
+  @media (max-width: 1140px) {
     .main-nav { flex-wrap: nowrap; gap: 8px; padding: 10px 12px 10px 16px; }
+    .main-nav .nav-logo { font-size: 2.2rem; gap: 10px; }
+    .main-nav .nav-logo img { height: 54px; }
     .nav-toggle { display: flex; }
     .nav-menu {
       display: none;
@@ -181,8 +185,15 @@
     .nav-menu a { padding: 13px 16px; font-size: 1.1rem; }
     .nav-actions .nav-cta { padding: 9px 14px; font-size: 0.8rem; letter-spacing: 0.06em; }
   }
+  @media (max-width: 480px) {
+    .main-nav { gap: 4px; padding: 8px 6px 8px 12px; }
+    .main-nav .nav-logo { font-size: min(1.6rem, 6.3vw); gap: 6px; }
+    .main-nav .nav-logo img { height: 42px; }
+    .nav-actions { gap: 2px; }
+    .nav-actions .nav-cta { padding: 9px 10px; font-size: 0.75rem; letter-spacing: 0.04em; }
+  }
   @media (max-width: 360px) {
-    .main-nav .nav-logo { font-size: 1.25rem; }
+    .main-nav .nav-logo img { height: 34px; }
     .nav-actions .nav-cta { padding: 9px 10px; font-size: 0.75rem; }
   }
 </style>
@@ -190,7 +201,7 @@
 <body>
 
 <nav class="main-nav" aria-label="Main navigation">
-  <a href="/" class="nav-logo" aria-label="GrizzOPS home"><span>GRIZZ</span><span>OPS</span></a>
+  <a href="/" class="nav-logo" aria-label="GrizzOPS home"><img src="/paw.png" alt="" width="180" height="200"><strong><span>GRIZZ</span><span>OPS</span></strong></a>
   <ul class="nav-menu" id="nav-menu">
     <li><a href="/#demo">Demo</a></li>
     <li><a href="/#about">About</a></li>

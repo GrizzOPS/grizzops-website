@@ -240,6 +240,14 @@ All four cards are live on the site. Prices and descriptions below are pulled di
 
 ## CHANGE LOG
 
+### 2026-12-28 — Bigger name with paw logo, clean hero photo
+- Header on index, hunting, fishing and privacy pages: paw logo (`paw.png`, see-through background)
+  beside a larger GRIZZOPS. Contact strip reduced to 1.25rem so it no longer outsizes the name.
+- Links now fold into the menu button at 1140px (was 960px) because the name needs the room.
+- `hero-riders.jpg` replaces `horses.jpg` behind the headline: same photo with the phone-screenshot
+  black band and edge cropped off. `horses.jpg` is no longer used by any page.
+- Hero overlay is a left-to-right gradient on computers, flat 72% on phones.
+
 ### 2026-12-28 — Added hunting-outfitters.html and fishing-charters.html
 - One search-focused page per audience. Same header, footer, styles and scripts as index.html
   (copied in, so a header/footer/style change on index.html must be repeated on both).

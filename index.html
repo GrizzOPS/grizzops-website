@@ -73,7 +73,7 @@
   .util-bar a {
     color: #D4A017;
     font-family: 'Arial Narrow', Arial, sans-serif;
-    font-size: 2rem; /* twice the 1rem menu links */
+    font-size: 1.25rem; /* a step above the 1rem menu links, below the logo */
     text-decoration: none;
     letter-spacing: 0.04em;
     display: inline-flex;
@@ -139,16 +139,17 @@
     position: absolute;
     inset: 0;
     z-index: 0;
-    background-image: url('horses.jpg');
+    background-image: url('hero-riders.jpg');
     background-size: cover;
-    background-position: center 60%;
+    background-position: center 70%;
     background-repeat: no-repeat;
   }
   .hero-bg::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: rgba(10,10,10,0.65);
+    /* darker behind the headline, lighter where the riders are */
+    background: linear-gradient(90deg, rgba(10,10,10,0.82) 0%, rgba(10,10,10,0.68) 50%, rgba(10,10,10,0.42) 100%);
     z-index: 0;
   }
 
@@ -726,6 +727,7 @@
       gap: 8px;
     }
     .util-bar { gap: 12px; padding: 6px 16px; }
+    .hero-bg::after { background: rgba(10,10,10,0.72); }
     #hero { padding-left: 24px; padding-right: 24px; padding-bottom: 60px; }
     #problem, #about, #tiers, #proof, #cta, #contact, #demo { padding-left: 24px; padding-right: 24px; }
     .about-inner { grid-template-columns: 1fr; }
@@ -742,8 +744,10 @@
   }
 
   /* ── MENU LINKS (same block in index.html and privacy-policy.html) ── */
-  .main-nav { position: relative; gap: 24px; }
-  .main-nav .nav-logo { text-decoration: none; white-space: nowrap; }
+  .main-nav { position: relative; gap: 24px; padding-top: 10px; padding-bottom: 10px; }
+  .main-nav .nav-logo { display: flex; align-items: center; gap: 12px; font-size: 2.9rem; line-height: 1; letter-spacing: 0.02em; text-decoration: none; white-space: nowrap; }
+  .main-nav .nav-logo strong { font-weight: 900; }
+  .main-nav .nav-logo img { display: block; height: 68px; width: auto; }
   .nav-menu { display: flex; gap: 28px; list-style: none; }
   .nav-menu a {
     display: block;
@@ -774,11 +778,13 @@
   .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
   .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
   .main-nav a:focus-visible, .nav-toggle:focus-visible { outline: 2px solid #00BFFF; outline-offset: 3px; }
-  @media (max-width: 960px) {
+  @media (max-width: 1140px) {
     /* Keep the contact strip on one line: scale with screen width (sized for plain Arial, which
        phones use because they lack Arial Narrow: ~26.2px of strip per px of font + 56px of gaps/padding) */
-    .util-bar a { font-size: min(1.3rem, calc((100vw - 64px) / 27)); }
+    .util-bar a { font-size: min(1.15rem, calc((100vw - 64px) / 27)); }
     .main-nav { flex-wrap: nowrap; gap: 8px; padding: 10px 12px 10px 16px; }
+    .main-nav .nav-logo { font-size: 2.2rem; gap: 10px; }
+    .main-nav .nav-logo img { height: 54px; }
     .nav-toggle { display: flex; }
     .nav-menu {
       display: none;
@@ -795,8 +801,15 @@
     .nav-menu a { padding: 13px 16px; font-size: 1.1rem; }
     .nav-actions .nav-cta { padding: 9px 14px; font-size: 0.8rem; letter-spacing: 0.06em; }
   }
+  @media (max-width: 480px) {
+    .main-nav { gap: 4px; padding: 8px 6px 8px 12px; }
+    .main-nav .nav-logo { font-size: min(1.6rem, 6.3vw); gap: 6px; }
+    .main-nav .nav-logo img { height: 42px; }
+    .nav-actions { gap: 2px; }
+    .nav-actions .nav-cta { padding: 9px 10px; font-size: 0.75rem; letter-spacing: 0.04em; }
+  }
   @media (max-width: 360px) {
-    .main-nav .nav-logo { font-size: 1.25rem; }
+    .main-nav .nav-logo img { height: 34px; }
     .nav-actions .nav-cta { padding: 9px 10px; font-size: 0.75rem; }
   }
 </style>
@@ -1043,7 +1056,7 @@
 
 <!-- NAV -->
 <nav class="main-nav" aria-label="Main navigation">
-  <a href="#top" class="nav-logo" aria-label="GrizzOPS home"><span>GRIZZ</span><span>OPS</span></a>
+  <a href="#top" class="nav-logo" aria-label="GrizzOPS home"><img src="/paw.png" alt="" width="180" height="200"><strong><span>GRIZZ</span><span>OPS</span></strong></a>
   <ul class="nav-menu" id="nav-menu">
     <li><a href="#demo">Demo</a></li>
     <li><a href="#about">About</a></li>
