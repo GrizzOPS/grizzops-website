@@ -3,10 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GrizzOPS — K.J. Krueger</title>
+<title>Booking Systems for Hunting Outfitters &amp; Fishing Charters | GrizzOPS</title>
+<link rel="canonical" href="https://grizzops.com/">
 
 <!-- OG Meta Tags -->
-<meta property="og:title" content="GrizzOPS — Built for Outfitters">
+<meta property="og:title" content="Booking Systems for Hunting Outfitters &amp; Fishing Charters | GrizzOPS">
 <meta property="og:description" content="Stop losing bookings. GrizzOPS fixes the booking, deposit, and follow-up chaos for hunting outfitters and fishing charters.">
 <meta property="og:image" content="https://grizzops.com/headshot.png">
 <meta property="og:url" content="https://grizzops.com">
@@ -17,7 +18,7 @@
 
 <!-- Twitter/X Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="GrizzOPS — Built for Outfitters">
+<meta name="twitter:title" content="Booking Systems for Hunting Outfitters &amp; Fishing Charters | GrizzOPS">
 <meta name="twitter:description" content="GrizzOPS fixes broken booking, deposit, and follow-up systems for hunting outfitters, fishing charters, guides, and lodges. Built by a former outfitter.">
 <meta name="twitter:image" content="https://grizzops.com/headshot.png">
 
@@ -72,14 +73,15 @@
   .util-bar a {
     color: #D4A017;
     font-family: 'Arial Narrow', Arial, sans-serif;
-    font-size: 13px;
+    font-size: 2rem; /* twice the 1rem menu links */
     text-decoration: none;
     letter-spacing: 0.04em;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 0.45em;
     white-space: nowrap;
   }
+  .util-bar a svg { width: 1em; height: 1em; }
   .util-bar a:hover { color: #fff; }
 
   /* ── NAV ── */
@@ -270,6 +272,7 @@
   .section-label {
     font-family: 'Arial Narrow', Arial, sans-serif;
     font-size: 0.75rem;
+    font-weight: 400;
     letter-spacing: 0.25em;
     text-transform: uppercase;
     color: var(--gold);
@@ -723,7 +726,6 @@
       gap: 8px;
     }
     .util-bar { gap: 12px; padding: 6px 16px; }
-    .util-bar a { font-size: 12px; }
     #hero { padding-left: 24px; padding-right: 24px; padding-bottom: 60px; }
     #problem, #about, #tiers, #proof, #cta, #contact, #demo { padding-left: 24px; padding-right: 24px; }
     .about-inner { grid-template-columns: 1fr; }
@@ -773,6 +775,7 @@
   .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
   .main-nav a:focus-visible, .nav-toggle:focus-visible { outline: 2px solid #00BFFF; outline-offset: 3px; }
   @media (max-width: 960px) {
+    .util-bar a { font-size: 1.3rem; } /* 2× on desktop; smaller here so the contact strip stays short */
     .main-nav { flex-wrap: nowrap; gap: 8px; padding: 10px 12px 10px 16px; }
     .nav-toggle { display: flex; }
     .nav-menu {
@@ -999,7 +1002,7 @@
       "item": {
         "@type": "Service",
         "name": "GrizzCORE",
-        "description": "Monthly system monitoring, seasonal updates, and a standing check-in — you'll always know who to call if something needs attention. Cancel anytime.",
+        "description": "Monthly system monitoring, seasonal updates, and a standing check-in — you'll always know who to call if something needs attention. 3-month minimum, then month-to-month.",
         "offers": {
           "@type": "Offer",
           "price": "306",
@@ -1060,7 +1063,7 @@
 <!-- HERO -->
 <section id="hero">
   <div class="hero-bg" aria-hidden="true"></div>
-  <div class="hero-tag" style="position:relative;z-index:2;">Built for Outfitters &amp; Fishing Charters</div>
+  <div class="hero-tag" style="position:relative;z-index:2;">Booking &amp; Deposit Systems for Hunting Outfitters &amp; Fishing Charters</div>
   <h1 class="hero-headline" style="position:relative;z-index:2;">
     You're losing bookings.<br>
     <span class="accent-gold">Not because you're bad</span><br>
@@ -1077,7 +1080,7 @@
 
 <!-- DEMO VIDEO -->
 <section id="demo">
-  <div class="section-label fade-up">See how it works — 76 seconds.</div>
+  <h2 class="section-label fade-up">See the booking system work — 76 seconds.</h2>
   <div class="demo-frame fade-up">
     <iframe
       src="https://www.youtube-nocookie.com/embed/xmSlckHF52Y?rel=0"
@@ -1090,7 +1093,7 @@
 
 <!-- PROBLEM -->
 <section id="problem">
-  <div class="section-label">The Real Problem</div>
+  <h2 class="section-label">The Real Problem</h2>
   <div class="problem-lines fade-up">
     <p>You're <span class="strike">double-booking trips</span>.</p>
     <p>You're <span class="strike">chasing deposits by text</span>.</p>
@@ -1103,7 +1106,7 @@
 <section id="about">
   <div class="about-inner">
     <div class="about-photo fade-up">
-      <img src="headshot.png" alt="K.J. Krueger" style="width:100%;height:100%;object-fit:cover;width:100%;height:auto;display:block;">
+      <img src="headshot.png" alt="K.J. Krueger, former hunting guide and outfitter, founder of GrizzOPS" style="width:100%;height:100%;object-fit:cover;width:100%;height:auto;display:block;">
     </div>
     <div class="">
       <div class="about-name">K.J. Krueger</div>
@@ -1132,21 +1135,21 @@
 
   <!-- WHAT YOU ACTUALLY GET -->
   <div class="what-you-get fade-up" style="margin-bottom:64px;">
-    <h3 class="tiers-headline" style="font-size:clamp(1.6rem,3vw,2.4rem);margin-bottom:20px;">What You Actually Get</h3>
+    <h3 class="tiers-headline" style="font-size:clamp(1.6rem,3vw,2.4rem);margin-bottom:20px;">What Outfitters &amp; Charters Actually Get</h3>
     <p style="max-width:780px;margin-bottom:24px;font-weight:700;font-size:1.15rem;line-height:1.6;color:var(--gold);"><strong style="color:var(--white);">I'M NOT A BOOKING AGENT.</strong> I don't chase down clients for you. I'm the 24/7 office that keeps your business running once they reach out — answering, booking, collecting deposits, confirming, and following up so nothing falls through.</p>
     <p class="tier-desc" style="max-width:780px;margin-bottom:48px;">GrizzBACKBONE builds the system your operation runs on, custom-fit to how you work. GrizzCORE keeps it running while you're in the field. Not sure where you stand yet? GrizzREPORTS is there if you want an audit first.</p>
 
     <div style="display:grid;gap:36px;">
       <div>
-        <div class="tier-name" style="font-size:1.4rem;color:var(--blue);margin-bottom:10px;">GrizzBACKBONE — Fix It</div>
+        <h3 class="tier-name" style="font-size:1.4rem;color:var(--blue);margin-bottom:10px;">GrizzBACKBONE — Fix It</h3>
         <p class="tier-desc" style="max-width:840px;margin-bottom:0;">I build the system your business runs on, custom-fit to how you actually work. Depending on how you run, it can include: one calendar so no date gets double-booked, missed calls texted back instantly, voicemails turned into readable text in your inbox, deposits requested and tracked however you take money (card, bank transfer, or check), final payments chased automatically, and pre-trip instructions and post-trip rebooking sent on schedule. You pick what fits; I leave out what doesn't. Texting features require a carrier registration, billed separately. Built, tested, and handed over running. Want a site to go with it? I can build that too. Ask about the bundle.</p>
       </div>
       <div>
-        <div class="tier-name" style="font-size:1.4rem;color:var(--white);margin-bottom:10px;">GrizzCORE — Keep It Running</div>
+        <h3 class="tier-name" style="font-size:1.4rem;color:var(--white);margin-bottom:10px;">GrizzCORE — Keep It Running</h3>
         <p class="tier-desc" style="max-width:840px;margin-bottom:0;">I keep the system running and working while you're in the field. Ongoing monitoring, seasonal updates, and a standing check-in — so you always know it's handling deposits, follow-ups, and rebookings, and you're never the one fixing it.</p>
       </div>
       <div>
-        <div class="tier-name" style="font-size:1.4rem;color:var(--gold);margin-bottom:10px;">GrizzREPORTS — Find the Leak</div>
+        <h3 class="tier-name" style="font-size:1.4rem;color:var(--gold);margin-bottom:10px;">GrizzREPORTS — Find the Leak</h3>
         <p class="tier-desc" style="max-width:840px;margin-bottom:0;">A complete online audit of your operation, good and bad. I dig into how you take bookings, collect deposits, and follow up — and I read your online reviews and ratings the way your clients do before they ever call. Then I bring every leak to the surface: where trips, money, and reputation are slipping away, and what it's costing you each season. Delivered in 5 business days. No build required.</p>
       </div>
     </div>
@@ -1210,7 +1213,7 @@
 <!-- TESTIMONIALS -->
 <section id="proof">
   <div class="proof-inner fade-up">
-    <div class="section-label">What People Say</div>
+    <h2 class="section-label">What Outfitters Say</h2>
 
     <!-- Testimonial rotator -->
     <div class="tr-wrap" role="group" aria-roledescription="carousel" aria-label="Testimonials">
@@ -1388,7 +1391,7 @@
 <!-- FAQ -->
 <section id="faq" style="padding:100px 48px;max-width:760px;margin:0 auto;">
   <div class="section-label fade-up">FAQ</div>
-  <h2 class="tiers-headline fade-up" style="margin-bottom:56px;">Questions I get on every call.</h2>
+  <h2 class="tiers-headline fade-up" style="margin-bottom:56px;">What outfitters and captains ask me.</h2>
 
   <div class="faq-list fade-up">
 
@@ -1538,7 +1541,12 @@
     document.documentElement.style.setProperty('--header-h', h + 'px');
   }
   adjustForHeader();
-  window.addEventListener('resize', adjustForHeader);
+  // Re-measure whenever the header changes size (contact text is filled in after load, the strip can wrap)
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(adjustForHeader).observe(document.getElementById('site-header'));
+  } else {
+    window.addEventListener('resize', adjustForHeader);
+  }
 
   // ── SCROLL ANIMATIONS ──
   const observer = new IntersectionObserver((entries) => {
