@@ -39,15 +39,15 @@
     border-bottom: 1px solid rgba(212,160,23,0.2);
     background: rgba(11,11,15,0.95);
   }
-  .logo {
+  .nav-logo {
     font-family: 'Arial Narrow', Arial, sans-serif;
     font-weight: 900;
     font-size: 1.5rem;
     letter-spacing: 0.05em;
     text-decoration: none;
   }
-  .logo span:first-child { color: #D4A017; }
-  .logo span:last-child { color: #00BFFF; }
+  .nav-logo span:first-child { color: #D4A017; }
+  .nav-logo span:last-child { color: #00BFFF; }
   main {
     max-width: 720px;
     margin: 0 auto;
@@ -116,12 +116,94 @@
     nav { padding: 16px 24px; }
     main { padding: 48px 24px; }
   }
+
+  .nav-cta {
+    background: #D4A017;
+    color: #0a0a0a;
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 10px 24px;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: #e8b820; text-decoration: none; }
+  /* ── MENU LINKS (same block in index.html and privacy-policy.html) ── */
+  .main-nav { position: relative; gap: 24px; }
+  .main-nav .nav-logo { text-decoration: none; white-space: nowrap; }
+  .nav-menu { display: flex; gap: 28px; list-style: none; }
+  .nav-menu a {
+    display: block;
+    padding: 8px 0;
+    color: #D4A017;
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .nav-menu a:hover { color: #fff; text-decoration: none; }
+  .nav-actions { display: flex; align-items: center; gap: 8px; }
+  .nav-actions .nav-cta { white-space: nowrap; }
+  .nav-toggle {
+    display: none;
+    width: 44px; height: 44px;
+    padding: 0 10px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+  }
+  .nav-toggle span { display: block; height: 2px; background: #D4A017; transition: transform 0.2s, opacity 0.2s; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .main-nav a:focus-visible, .nav-toggle:focus-visible { outline: 2px solid #00BFFF; outline-offset: 3px; }
+  @media (max-width: 960px) {
+    .main-nav { flex-wrap: nowrap; gap: 8px; padding: 10px 12px 10px 16px; }
+    .nav-toggle { display: flex; }
+    .nav-menu {
+      display: none;
+      position: absolute;
+      top: 100%; left: 0; right: 0;
+      z-index: 100;
+      background: #0a0a0a;
+      border-bottom: 1px solid rgba(212,160,23,0.4);
+      max-height: calc(100vh - 110px);
+      overflow-y: auto;
+    }
+    .nav-menu.open { display: block; }
+    .nav-menu li { border-top: 1px solid rgba(212,160,23,0.15); }
+    .nav-menu a { padding: 13px 16px; font-size: 1.1rem; }
+    .nav-actions .nav-cta { padding: 9px 14px; font-size: 0.8rem; letter-spacing: 0.06em; }
+  }
+  @media (max-width: 360px) {
+    .main-nav .nav-logo { font-size: 1.25rem; }
+    .nav-actions .nav-cta { padding: 9px 10px; font-size: 0.75rem; }
+  }
 </style>
 </head>
 <body>
 
-<nav aria-label="Main navigation">
-  <a href="/" class="logo"><span>GRIZZ</span><span>OPS</span></a>
+<nav class="main-nav" aria-label="Main navigation">
+  <a href="/" class="nav-logo" aria-label="GrizzOPS home"><span>GRIZZ</span><span>OPS</span></a>
+  <ul class="nav-menu" id="nav-menu">
+    <li><a href="/#demo">Demo</a></li>
+    <li><a href="/#about">About</a></li>
+    <li><a href="/#tiers">Pricing</a></li>
+    <li><a href="/#proof">Reviews</a></li>
+    <li><a href="/#faq">FAQ</a></li>
+    <li><a href="/#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="https://api.leadconnectorhq.com/widget/booking/ovMgFv2AlGutTzkI7hsU" target="_blank" rel="noopener" class="nav-cta">Book a Call</a>
+    <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </nav>
 
 <main>
@@ -174,6 +256,24 @@
   } else {
     fill();
   }
+})();
+</script>
+<script>
+// ── PHONE MENU: open/close ──
+(function(){
+  var btn = document.querySelector('.nav-toggle');
+  var menu = document.getElementById('nav-menu');
+  if (!btn || !menu) return;
+  function set(open){
+    menu.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  btn.addEventListener('click', function(){ set(!menu.classList.contains('open')); });
+  menu.addEventListener('click', function(e){ if (e.target.closest('a')) set(false); });
+  document.addEventListener('click', function(e){ if (!e.target.closest('.main-nav')) set(false); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && menu.classList.contains('open')) { set(false); btn.focus(); }
+  });
 })();
 </script>
 </body>

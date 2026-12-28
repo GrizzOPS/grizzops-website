@@ -238,6 +238,16 @@ All four cards are live on the site. Prices and descriptions below are pulled di
 
 ## CHANGE LOG
 
+### 2026-12-28 — Menu links added to the top bar
+- Main bar now has Demo, About, Pricing (`#tiers`), Reviews (`#proof`), FAQ, Contact. Logo links
+  to the top of the page. Book a Call unchanged.
+- Duplicate phone/Facebook/email removed from the main bar; the thin strip above it still has them.
+- At 960px and narrower the links collapse behind a three-line menu button.
+- `scroll-padding-top` uses `--header-h` (set in `adjustForHeader()`) so the fixed bar does not
+  cover section headings.
+- privacy-policy.html has the same bar, linking back to `/#section`. thank-you.html and 404.html
+  have no bar (logo + Back to Home only) and were left alone.
+
 ### 2026-11-11 — Testimonial rotator timing fixed, arrows + dots added
 - Rotator: 12s Bill / 7s others with a fresh `setTimeout` per card; pauses only on Bill's Read more
   expanded or keyboard focus (never on hover); prev/next arrows + dots; box height follows the
