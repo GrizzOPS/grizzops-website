@@ -238,6 +238,15 @@ All four cards are live on the site. Prices and descriptions below are pulled di
 
 ## CHANGE LOG
 
+### 2026-12-28 — Search (SEO) pass on the main page
+- Title, share titles, hero tag line and section headings now use the words outfitters search for
+  (hunting outfitters, fishing charters, booking systems). Main headline (h1) unchanged.
+- Section labels for Demo, Problem and Reviews, and the three service names under "What Outfitters &
+  Charters Actually Get", are now real headings (h2/h3). Same look.
+- Canonical tags added to index.html and privacy-policy.html.
+- GrizzCORE structured data said "Cancel anytime"; now "3-month minimum, then month-to-month".
+- sitemap.xml: removed /thank-you (that page is noindex).
+
 ### 2026-12-28 — Menu links added to the top bar
 - Main bar now has Demo, About, Pricing (`#tiers`), Reviews (`#proof`), FAQ, Contact. Logo links
   to the top of the page. Book a Call unchanged.
