@@ -163,6 +163,7 @@ All four cards are live on the site. Prices and descriptions below are pulled di
 - **Stripe:** Three active payment links (see Services section above)
 - **Booking (GHL):** https://api.leadconnectorhq.com/widget/booking/ovMgFv2AlGutTzkI7hsU — discovery-call calendar (replaced Calendly Oct 2026)
 - **Google Analytics:** G-74L8MG3PK4 (present on all pages)
+  - Google Analytics only runs on grizzops.com / www.grizzops.com, so local previews and testing aren't counted.
 - **Sitemap:** /sitemap.xml
 - **robots.txt:** Present, allows all crawlers, points to sitemap
 
